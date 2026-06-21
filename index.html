@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoHedge | Smart Crypto Investments</title>
+    <style>
+        /* CSS RESET & VARIABLES */
+        :root {
+            --bg-main: #060913;
+            --bg-card: #0f172a;
+            --bg-card-luxe: #131238;
+            --border-color: #1e293b;
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --primary: #38bdf8;
+            --primary-glow: rgba(56, 189, 248, 0.15);
+            --luxe-color: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: radial-gradient(circle at 50% 0%, #172554 0%, var(--bg-main) 75%);
+            color: var(--text-main);
+            line-height: 1.5;
+            padding-bottom: 20px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        header {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+            background-color: rgba(6, 9, 19, 0.85);
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, #1d4ed8 100%);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 50px 0 35px 0;
+            text-align: center;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff 50%, #93c5fd 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* INTENSE LEGAL DISCLAIMER BANNER (TOP PRIORITY) */
+        .critical-warning {
+            background: rgba(239, 68, 68, 0.1);
+            border: 2px solid var(--danger);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 45px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(239, 68, 68, 0.1);
+        }
+
+        .critical-warning h3 {
+            color: var(--danger);
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .critical-warning p {
+            color: #fca5a5;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* OPTIONS / PRICING GRID */
+        .section-title {
+            text-align: center;
+            font-size: 26px;
+            margin-bottom: 30px;
+            font-weight: 800;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .plan-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 25px 20px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plan-card.luxe {
+            background-color: var(--bg-card-luxe);
+            border-color: var(--luxe-color);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.08);
+        }
+
+        .plan-tag {
+            position: absolute;
+            top: -12px;
+            right: 20px;
+            background: var(--luxe-color);
+            color: #000;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .plan-name {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .plan-card.luxe .plan-name {
+            color: var(--luxe-color);
+        }
+
+        .plan-price {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .plan-features li {
+            font-size: 14px;
+            margin-bottom: 8px;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+        }
+
+        .plan-card.luxe .plan-features li::before {
+            color: var(--luxe-color);
+        }
+
+        /* CALCULATOR */
+        .calculator-section {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 25px 20px;
+            max-width: 600px;
+            margin: 0 auto 50px auto;
+        }
+
+        .option-switch {
+            display: flex;
+            background: var(--bg-main);
+            padding: 4px;
+            border-radius: 50px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .switch-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+
+        .switch-btn.active {
+            background: var(--primary);
+            color: #000;
+        }
+
+        .switch-btn.active.luxe-active {
+            background: var(--luxe-color);
+            color: #000;
+        }
+
+        .input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .input-container label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .input-field-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .currency-symbol {
+            position: absolute;
+            left: 15px;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .input-field-wrapper input {
+            width: 100%;
+            background-color: var(--bg-main);
+            border: 2px solid var(--border-color);
+            padding: 12px 12px 12px 35px;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 18px;
+            font-weight: 700;
+            outline: none;
+        }
+
+        .calc-results-box {
+            background-color: var(--bg-main);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .result-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            padding: 8px 0;
+        }
+
+        .res-value.highlight {
+            color: var(--success);
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        /* HOW IT WORKS */
+        .steps-section h2 { margin-bottom: 30px; }
+        
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .step-card {
+            background-color: rgba(15, 23, 42, 0.4);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 16px;
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* CTA BOX */
+        .cta-container {
+            background: linear-gradient(135deg, #0f172a 0%, #020617 100%);
+            border: 1px solid var(--border-color);
+            padding: 40px 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cta-container h2 { font-size: 24px; margin-bottom: 10px; }
+        .cta-container p { color: var(--text-muted); font-size: 14px; margin-bottom: 20px; }
+
+        .email-box {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            padding: 12px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+        }
+
+        .email-text {
+            color: var(--primary);
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding-top: 20px;
+            color: #475569;
+            font-size: 11px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* RESPONSIVE FINETUNING */
+        @media (min-width: 768px) {
+            .hero h1 { font-size: 48px; }
+            .hero p { font-size: 18px; }
+            .section-title { font-size: 30px; }
+            .calculator-section { padding: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-flex">
+            <div class="logo">CRYPTO<span>HEDGE</span></div>
+            <a href="mailto:trapglans@gmail.com?subject=CryptoHedge%20Investment" class="nav-btn">Start Pool</a>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- HERO HEADLINE -->
+        <section class="hero">
+            <span class="badge">🔥 Smart Investment Engine</span>
+            <h1>We Invest Your Capital Smartly.</h1>
+            <p>Skip the stress of complex market technicalities. Our high-frequency framework systematically deploys your capital across structured trade pools for optimal compounding.</p>
+        </section>
+
+        <!-- OFFICIAL LEGAL DISCLAIMER BANNER -->
+        <section class="critical-warning">
+            <h3>⚠️ CRITICAL WARNING & FINANCIAL DISCLAIMER</h3>
+            <p>
+                THIS WEBSITE IS FOR EDUCATIONAL PURPOSES ONLY. WE DO NOT PROVIDE FINANCIAL, INVESTMENT, OR BILLING ADVICE. CRYPTO ASSET TRADING INVOLVES EXTREME RISK. YOU CAN LOSE ALL YOUR INVESTED MONEY. PAST PERFORMANCE OF POOLS DOES NOT GUARANTEE FUTURE REVENUE. DO NOT DEPLOY CAPITAL YOU CANNOT AFFORD TO ENTIRELY LOSE.
+            </p>
+        </section>
+
+        <!-- INVESTMENT OPTIONS -->
+        <section>
+            <h2 class="section-title">Select Your Trading Pool</h2>
+            <div class="plans-grid">
+                
+                <!-- OPTION 1: STANDARD -->
+                <div class="plan-card">
+                    <div>
+                        <div class="plan-name">Standard Pool</div>
+                        <div class="plan-price">Min. $10</div>
+                        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 15px;">Pure pay-per-profit structure</p>
+                        <ul class="plan-features">
+                            <li>Minimum deposit of only $10</li>
+                            <li>All major cryptocurrencies accepted</li>
+                            <li>High-performance algorithmic execution</li>
+                            <li>20% commission fee (Charged on profits only)</li>
+                            <li>No weekly recurring subscription costs</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- OPTION 2: LUXE VIP -->
+                <div class="plan-card luxe">
+                    <div class="plan-tag">Premium Tier</div>
+                    <div>
+                        <div class="plan-name">Luxe VIP Membership</div>
+                        <div class="plan-price">Min. $100</div>
+                        <p style="font-size: 13px; color: var(--luxe-color); font-weight: 700; margin-bottom: 15px;">+ €15 / week subscription fee (Starts week 1)</p>
+                        <ul class="plan-features">
+                            <li>Lower risk investments & safer trade pairings</li>
+                            <li>Reduced performance fee: **Only 15% commission**</li>
+                            <li>Priority processing on pool settlement returns</li>
+                            <li>All major cryptocurrencies accepted</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- INTERACTIVE ROI CALCULATOR -->
+        <section class="calculator-section">
+            <h2 style="font-size: 20px; text-align: center; margin-bottom: 15px;">Simulated Revenue Calculator</h2>
+            
+            <div class="option-switch">
+                <button id="btnStandard" class="switch-btn active" onclick="setPlan('standard')">Standard Pool (20% Fee)</button>
+                <button id="btnLuxe" class="switch-btn" onclick="setPlan('luxe')">Luxe VIP (15% Fee)</button>
+            </div>
+            
+            <div class="input-container">
+                <label for="investAmount">Target Capital Amount:</label>
+                <div class="input-field-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="investAmount" value="100" min="10" oninput="updateCalculator()">
+                </div>
+            </div>
+
+            <div class="calc-results-box">
+                <div class="result-row">
+                    <span class="res-label">Est. Gross Profit (Per Cycle)</span>
+                    <span class="res-value" id="grossProfit" style="color: #fff;">$50.00</span>
+                </div>
+                <div class="result-row">
+                    <span class="res-label" id="feeLabel">Our 20% Commission Fee</span>
+                    <span class="res-value" id="companyFee" style="color: var(--danger);">-$10.00</span>
+                </div>
+                <div class="result-row" style="margin-top: 5px; padding-top: 10px; border-top: 1px solid var(--border-color)">
+                    <span class="res-label" style="color: #fff; font-weight: 700;">Your Clean Net Profit</span>
+                    <span class="res-value highlight" id="netProfit">$40.00</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS STEP BY STEP -->
+        <section class="steps-section">
+            <h2 class="section-title">Deployment Protocol</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <h3>1. Apply Via Email</h3>
+                    <p>Contact our desk directly via trapglans@gmail.com. Specify if you prefer the Standard or Luxe VIP onboarding track.</p>
+                </div>
+                <div class="step-card">
+                    <h3>2. Fund Allocation</h3>
+                    <p>Transfer your digital assets (BTC, ETH, SOL, USDT, etc.). Absolute minimum is $10 for Standard, and $100 for Luxe VIP.</p>
+                </div>
+                <div class="step-card">
+                    <h3>3. Execution & Payout</h3>
+                    <p>Capital resides inside the trade cycle for a minimum of 3 days. Once finalized, you receive 100% of your initial capital plus your clean profits.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CLOSING CTA SECTION -->
+        <section class="cta-container">
+            <h2>Initiate Smart Capital Allocation</h2>
+            <p>Send an automated onboarding request to our trading desk right now.</p>
+            <a href="mailto:trapglans@gmail.com?subject=CryptoHedge%20Investment%20Allocation" class="email-box">
+                <span class="email-text">📧 trapglans@gmail.com</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 CryptoHedge. Educational framework only. No part of this interface contains actionable billing or financial guidance. All assets are subject to severe market volatility. Minimum hold duration is 3 days. Luxe VIP subscription fees apply immediately starting from the first active week.</p>
+        </div>
+    </footer>
+
+    <!-- CALCULATOR ENGINE SCRIPT -->
+    <script>
+        let currentPlan = 'standard';
+
+        function setPlan(plan) {
+            currentPlan = plan;
+            const btnStandard = document.getElementById('btnStandard');
+            const btnLuxe = document.getElementById('btnLuxe');
+
+            if(plan === 'standard') {
+                btnStandard.className = 'switch-btn active';
+                btnLuxe.className = 'switch-btn';
+                document.getElementById('feeLabel').innerText = 'Our 20% Commission Fee';
+                if(document.getElementById('investAmount').value < 10) document.getElementById('investAmount').value = 10;
+            } else {
+                btnStandard.className = 'switch-btn';
+                btnLuxe.className = 'switch-btn active luxe-active';
+                document.getElementById('feeLabel').innerText = 'Our 15% Commission Fee (VIP Discount)';
+                if(document.getElementById('investAmount').value < 100) document.getElementById('investAmount').value = 100;
+            }
+            updateCalculator();
+        }
+
+        function updateCalculator() {
+            const inputField = document.getElementById('investAmount');
+            let amount = parseFloat(inputField.value);
+
+            if (isNaN(amount) || amount < 0) {
+                amount = 0;
+            }
+
+            // Standard test metric of 50% gross growth factor performance expectation
+            const grossReturnFactor = 0.50; 
+            const grossProfit = amount * grossReturnFactor;
+            
+            const feePercentage = (currentPlan === 'standard') ? 0.20 : 0.15;
+            const companyFee = grossProfit * feePercentage; 
+            const netProfit = grossProfit - companyFee; 
+
+            document.getElementById('grossProfit').innerText = '$' + grossProfit.toFixed(2);
+            document.getElementById('companyFee').innerText = '-$' + companyFee.toFixed(2);
+            document.getElementById('netProfit').innerText = '$' + netProfit.toFixed(2);
+        }
+
+        window.onload = function() {
+            updateCalculator();
+        };
+    </script>
+</body>
+</html>
